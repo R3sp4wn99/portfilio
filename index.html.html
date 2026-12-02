@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>James Ward | Senior Cloud & Site Reliability Engineer</title>
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slatebg: '#0B1120',
+                        carddark: '#111827',
+                        cardelevated: '#1E293B',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.55);
+        }
+
+        /* Edit Mode Visual Indicators */
+        body.edit-mode-active [data-editable="true"] {
+            outline: 1.5px dashed #06b6d4;
+            outline-offset: 3px;
+            border-radius: 6px;
+            cursor: text;
+            transition: background-color 0.2s ease;
+        }
+        body.edit-mode-active [data-editable="true"]:hover,
+        body.edit-mode-active [data-editable="true"]:focus {
+            background-color: rgba(6, 182, 212, 0.1);
+            outline-style: solid;
+        }
+
+        /* Print Stylesheet: Crisp white-background ATS resume only */
+        @media print {
+            @page {
+                margin: 0.5in;
+                size: letter;
+            }
+            html, body {
+                background: #ffffff !important;
+                color: #111827 !important;
+                font-size: 11pt !important;
+                line-height: 1.4 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #resume {
+                padding: 0 !important;
+                margin: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+            }
+            #resume-sheet {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                color: #111827 !important;
+                max-width: 100% !important;
+            }
+            #resume-sheet * {
+                color: #111827 !important;
+                border-color: #d1d5db !important;
+                background: transparent !important;
+            }
+            #resume-sheet .print-accent {
+                color: #0369a1 !important;
+            }
+            #resume-sheet .print-muted {
+                color: #4b5563 !important;
+            }
+            .break-inside-avoid {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slatebg dark:text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-200">
+
+    <!-- Edit Mode Banner (Hidden by default) -->
+    <div id="edit-banner" class="no-print hidden bg-cyan-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium sticky top-0 z-50 flex items-center justify-center gap-3 flex-wrap">
+        <span><strong>Edit Mode Active:</strong> Click any highlighted text (rates, quotes, contact links, resume) to edit live in your browser.</span>
+        <button onclick="toggleEditMode()" class="px-2.5 py-1 bg-white/20 hover:bg-white/30 rounded-md text-xs font-semibold transition">Done Editing</button>
+    </div>
+
+    <!-- Sticky Top Navigation Bar -->
+    <header class="no-print sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slatebg/85 border-b border-slate-200 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Logo -->
+                <a href="#overview" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-slate-950 font-mono font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
+                        JW
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">James Ward</span>
+                        <span class="block font-mono text-[11px] text-slate-500 dark:text-slate-400">Cloud &amp; SRE</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#overview" class="px-3 py-2 rounded-lg hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Overview</a>
+                    <a href="#tech-stack" class="px-3 py-2 rounded-lg hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Tech Stack</a>
+                    <a href="#certifications" class="px-3 py-2 rounded-lg hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Certifications</a>
+                    <a href="#engagement" class="px-3 py-2 rounded-lg hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Engagement &amp; Rates</a>
+                    <a href="#recommendations" class="px-3 py-2 rounded-lg hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Recommendations</a>
+                    <a href="#resume" class="px-3 py-2 rounded-lg hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Resume</a>
+                </nav>
+
+                <!-- Utility Controls -->
+                <div class="flex items-center gap-2">
+                    <!-- Edit Mode Toggle -->
+                    <button id="edit-toggle-btn" onclick="toggleEditMode()" title="Toggle Live Edit Mode" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-cyan-500/60 hover:text-cyan-600 dark:hover:text-cyan-400 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                        <span>Edit</span>
+                    </button>
+
+                    <!-- Light/Dark Theme Toggle -->
+                    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Light and Dark Mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <!-- Moon Icon (shown in light mode) -->
+                        <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-carddark px-4 py-3 space-y-1 text-sm font-medium">
+            <a href="#overview" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Overview</a>
+            <a href="#tech-stack" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Tech Stack</a>
+            <a href="#certifications" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Certifications</a>
+            <a href="#engagement" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Engagement &amp; Rates</a>
+            <a href="#recommendations" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Recommendations</a>
+            <a href="#resume" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Resume</a>
+            <button onclick="toggleEditMode(); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg text-cyan-600 dark:text-cyan-400 font-mono text-xs hover:bg-slate-100 dark:hover:bg-slate-800">Toggle Live Edit Mode</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section id="overview" class="no-print relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-slate-200 dark:border-slate-800/80">
+            <!-- Subtle Background Radial Glow -->
+            <div class="pointer-events-none absolute inset-0 overflow-hidden">
+                <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[48rem] h-[24rem] bg-cyan-500/10 dark:bg-cyan-500/10 blur-3xl rounded-full"></div>
+                <div class="absolute bottom-0 right-0 w-[28rem] h-[20rem] bg-emerald-500/10 dark:bg-emerald-500/5 blur-3xl rounded-full"></div>
+            </div>
+
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Status Pill -->
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-medium mb-6">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span data-editable="true">Available for New Opportunities &bull; Contract Work Ideal</span>
+                </div>
+
+                <!-- Name & Headline -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+                    James Ward
+                </h1>
+                <p class="text-xl sm:text-2xl lg:text-3xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-emerald-600 dark:from-cyan-400 dark:to-emerald-400 mb-6">
+                    Senior Cloud &amp; Site Reliability Engineer
+                </p>
+
+                <!-- Subheadline -->
+                <p data-editable="true" class="max-w-3xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+                    Building resilient AWS &amp; Azure infrastructure, automating Terraform/GitHub Actions pipelines, and eliminating operational toil. U.S. Army Veteran based in Ozark, MO.
+                </p>
+
+                <!-- Quick-Glance Badges -->
+                <div class="flex flex-wrap items-center gap-2.5 mb-10 font-mono text-xs">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-cardelevated border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 100% Remote Ready
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-cardelevated border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span> Hybrid
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-cardelevated border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Onsite
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Contract Preferred (W-2 / C2C / 1099)
+                    </span>
+                </div>
+
+                <!-- Primary CTA Buttons -->
+                <div class="flex flex-wrap items-center gap-3.5">
+                    <a href="#resume" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 transition-all hover:-translate-y-0.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        View Interactive Resume
+                    </a>
+                    <button onclick="window.print()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-cardelevated hover:bg-slate-100 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold text-sm transition-all hover:-translate-y-0.5">
+                        <svg class="w-4 h-4 text-cyan-600 dark:text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        Print / Save Resume PDF
+                    </button>
+                    <a href="#engagement" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700/80 font-medium text-sm transition-all">
+                        Engagement &amp; Rates
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. INTERACTIVE TECH STACK SECTION -->
+        <section id="tech-stack" class="no-print py-16 sm:py-24 border-b border-slate-200 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">01 // Core Capabilities</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Interactive Tech Stack</h2>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2">Production-proven cloud platforms, infrastructure-as-code, and enterprise automation tooling.</p>
+                    </div>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div id="stack-filters" class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter Tech Stack by Category">
+                    <button data-filter="all" onclick="filterStack('all')" class="stack-tab active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-cyan-600 text-white shadow-sm">All</button>
+                    <button data-filter="cloud" onclick="filterStack('cloud')" class="stack-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-slate-100 dark:bg-cardelevated text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">Cloud &amp; Platforms</button>
+                    <button data-filter="iac" onclick="filterStack('iac')" class="stack-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-slate-100 dark:bg-cardelevated text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">IaC &amp; CI/CD</button>
+                    <button data-filter="containers" onclick="filterStack('containers')" class="stack-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-slate-100 dark:bg-cardelevated text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">Containers &amp; Automation</button>
+                    <button data-filter="systems" onclick="filterStack('systems')" class="stack-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-slate-100 dark:bg-cardelevated text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">Systems &amp; OS</button>
+                    <button data-filter="monitoring" onclick="filterStack('monitoring')" class="stack-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-slate-100 dark:bg-cardelevated text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">Monitoring &amp; Data</button>
+                </div>
+
+                <!-- Categorized Tech Stack Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Cloud & Platforms -->
+                    <div data-category="cloud" class="stack-card rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-6 hover:border-cyan-500/50 transition-all shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Cloud &amp; Platforms</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700/70">AWS EC2</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700/70">AWS Lambda</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700/70">EventBridge</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700/70">Route 53</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700/70">Systems Manager (SSM)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700/70">CloudFormation</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700/70">Network Load Balancers</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700/70">IAM</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700/70">Microsoft Azure</span>
+                        </div>
+                    </div>
+
+                    <!-- IaC & CI/CD -->
+                    <div data-category="iac" class="stack-card rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-6 hover:border-emerald-500/50 transition-all shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">IaC &amp; CI/CD</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700/70">Terraform</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700/70">CloudFormation</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700/70">GitHub Actions</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700/70">Jenkins</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700/70">Ansible</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700/70">Puppet</span>
+                        </div>
+                    </div>
+
+                    <!-- Containers & Scripting -->
+                    <div data-category="containers" class="stack-card rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-6 hover:border-amber-500/50 transition-all shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Containers &amp; Scripting</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-amber-300 border border-slate-200 dark:border-slate-700/70">Docker</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-amber-300 border border-slate-200 dark:border-slate-700/70">Kubernetes</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-amber-300 border border-slate-200 dark:border-slate-700/70">Python</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-amber-300 border border-slate-200 dark:border-slate-700/70">Windows PowerShell</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-amber-300 border border-slate-200 dark:border-slate-700/70">SQL</span>
+                        </div>
+                    </div>
+
+                    <!-- Systems & Infrastructure -->
+                    <div data-category="systems" class="stack-card rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-6 hover:border-cyan-500/50 transition-all shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Systems &amp; Infrastructure</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/70">Linux (RHEL, CentOS, Ubuntu)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/70">Windows Server &amp; Active Directory</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/70">Hyper-V</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/70">Enterprise Networking</span>
+                        </div>
+                    </div>
+
+                    <!-- Observability & Reliability -->
+                    <div data-category="monitoring" class="stack-card md:col-span-2 rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-6 hover:border-emerald-500/50 transition-all shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Observability &amp; Reliability</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-indigo-300 border border-slate-200 dark:border-slate-700/70">Zabbix</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-indigo-300 border border-slate-200 dark:border-slate-700/70">AWS CloudWatch</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-indigo-300 border border-slate-200 dark:border-slate-700/70">Incident Response &amp; RCA</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-indigo-300 border border-slate-200 dark:border-slate-700/70">Terraform State Drift Remediation</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-cardelevated text-slate-800 dark:text-indigo-300 border border-slate-200 dark:border-slate-700/70">Automated Patching &amp; Blackout-Window Orchestration</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CERTIFICATIONS & CREDENTIALS SECTION -->
+        <section id="certifications" class="no-print py-16 sm:py-24 border-b border-slate-200 dark:border-slate-800/80 bg-slate-100/60 dark:bg-carddark/30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">02 // Verified Credentials</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Certifications, Education &amp; Service</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- AWS Cloud Practitioner -->
+                    <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-6 flex items-start gap-4 shadow-sm hover:border-emerald-500/50 transition">
+                        <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-emerald-500/40 flex flex-col items-center justify-center text-white shadow-inner">
+                            <span class="font-mono text-[10px] text-amber-400 font-bold tracking-wider">AWS</span>
+                            <span class="font-mono text-[9px] text-emerald-400">CLF</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <h3 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg">AWS Certified Cloud Practitioner</h3>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">
+                                Validated foundational mastery of AWS Cloud architecture, security, compliance, billing, and core cloud services.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- AWS DevOps Engineer Professional -->
+                    <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-6 flex items-start gap-4 shadow-sm hover:border-amber-500/50 transition">
+                        <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-amber-500/40 flex flex-col items-center justify-center text-white shadow-inner">
+                            <span class="font-mono text-[10px] text-amber-400 font-bold tracking-wider">AWS</span>
+                            <span class="font-mono text-[9px] text-cyan-400">DOP-PRO</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <h3 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg">AWS Certified DevOps Engineer &ndash; Professional</h3>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                                    Previously Held / Expired
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">
+                                Demonstrates proven senior-level DevOps architecture mastery across CI/CD automation, infrastructure as code, high availability, and enterprise AWS operations.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credential Notes + Education & Military Highlight -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-5">
+                        <h4 class="font-mono text-xs uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold mb-2">Verify / Credential Notes</h4>
+                        <p data-editable="true" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Official AWS Credly verification links and transcript IDs are available immediately upon recruiter or hiring manager request.
+                        </p>
+                    </div>
+                    <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-5">
+                        <h4 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold mb-2">Education</h4>
+                        <p class="font-semibold text-slate-900 dark:text-white text-sm">Associate Degree in Computer Science</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Everest University</p>
+                    </div>
+                    <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-5">
+                        <h4 class="font-mono text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold mb-2">Military Service</h4>
+                        <p class="font-semibold text-slate-900 dark:text-white text-sm">U.S. Army Veteran</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">2x Good Conduct Medals &bull; Mission-critical operational discipline</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ENGAGEMENT PREFERENCES & SALARY EXPECTATIONS SECTION -->
+        <section id="engagement" class="no-print py-16 sm:py-24 border-b border-slate-200 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">03 // Recruiter Quick-Reference</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Engagement Preferences &amp; Rate Expectations</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2">Transparent availability and compensation targets to streamline technical screening.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Column 1: Work Arrangement Preferences -->
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                            <svg class="w-5 h-5 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            Work Arrangement Preferences
+                        </h3>
+
+                        <!-- Featured: Contract / Consulting -->
+                        <div class="rounded-2xl bg-gradient-to-br from-cyan-500/10 via-white to-white dark:from-cyan-500/10 dark:via-carddark dark:to-carddark border-2 border-cyan-500/60 p-5 shadow-md">
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <h4 class="font-bold text-slate-900 dark:text-white text-base">Contract / Consulting (Ideal)</h4>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-cyan-600 text-white">Preferred</span>
+                            </div>
+                            <p data-editable="true" class="text-sm text-slate-600 dark:text-slate-300">
+                                Open to <strong>W-2 Contract, 1099, or C2C</strong> engagements. Ideal for cloud migrations, Terraform/CI-CD modernization, and SRE reliability initiatives.
+                            </p>
+                        </div>
+
+                        <!-- Remote -->
+                        <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-5">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h4 class="font-bold text-slate-900 dark:text-white">Remote</h4>
+                                <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-medium">100% Ready</span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">
+                                Fully equipped home office, experienced in 100% remote enterprise operations and distributed incident response.
+                            </p>
+                        </div>
+
+                        <!-- Hybrid & Onsite -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-5">
+                                <h4 class="font-bold text-slate-900 dark:text-white mb-1">Hybrid</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-400">
+                                    Open to hybrid schedules and periodic business travel.
+                                </p>
+                            </div>
+                            <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-5">
+                                <h4 class="font-bold text-slate-900 dark:text-white mb-1">Onsite</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-400">
+                                    Open to onsite roles for the right opportunity.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Compensation & Rate Expectations -->
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Compensation &amp; Rate Expectations
+                        </h3>
+
+                        <!-- Targets Card -->
+                        <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-6 space-y-5 shadow-sm">
+                            <div class="pb-5 border-b border-slate-200 dark:border-slate-800">
+                                <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+                                    <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Full-Time (W-2) Target</span>
+                                    <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">Flexible w/ Total Comp</span>
+                                </div>
+                                <div data-editable="true" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                                    $115,000 &ndash; $145,000 <span class="text-base font-medium text-slate-500 dark:text-slate-400">/ year</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                                    Flexible based on total compensation, role scope, and benefits package.
+                                </p>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+                                    <span class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold">Contract / Hourly Target</span>
+                                    <span class="text-xs font-mono text-amber-600 dark:text-amber-400">W-2 / 1099 / C2C</span>
+                                </div>
+                                <div data-editable="true" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                                    $65 &ndash; $85+ <span class="text-base font-medium text-slate-500 dark:text-slate-400">/ hr</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                                    Depending on W-2 vs. 1099/C2C terms, benefits coverage, and project duration.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Quick Rate Calculator -->
+                        <div class="rounded-2xl bg-slate-100 dark:bg-cardelevated/70 border border-slate-200 dark:border-slate-700/80 p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200">Quick Rate Calculator</span>
+                                <div class="inline-flex rounded-lg bg-slate-200 dark:bg-carddark p-0.5 text-xs font-mono">
+                                    <button id="calc-mode-w2" onclick="setCalcMode('w2')" class="px-2.5 py-1 rounded-md bg-cyan-600 text-white font-semibold transition">W-2</button>
+                                    <button id="calc-mode-c2c" onclick="setCalcMode('c2c')" class="px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">1099 / C2C</button>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="flex justify-between text-xs font-mono mb-1.5">
+                                    <span class="text-slate-600 dark:text-slate-400">Hourly Rate Estimate</span>
+                                    <span id="calc-hourly-display" class="font-bold text-cyan-600 dark:text-cyan-400">$75 / hr</span>
+                                </div>
+                                <input id="rate-slider" type="range" min="55" max="105" step="5" value="75" oninput="updateRateCalculator()" class="w-full accent-cyan-500 cursor-pointer">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 text-center">
+                                <div class="rounded-xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-3">
+                                    <span class="block text-[11px] font-mono text-slate-500 dark:text-slate-400">Est. Annual (2,000 hrs)</span>
+                                    <span id="calc-annual-display" class="block font-bold text-base sm:text-lg text-slate-900 dark:text-white mt-0.5">$150,000</span>
+                                </div>
+                                <div class="rounded-xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-3">
+                                    <span class="block text-[11px] font-mono text-slate-500 dark:text-slate-400">Est. Monthly (160 hrs)</span>
+                                    <span id="calc-monthly-display" class="block font-bold text-base sm:text-lg text-slate-900 dark:text-white mt-0.5">$12,000</span>
+                                </div>
+                            </div>
+                            <p id="calc-note" class="text-[11px] text-slate-500 dark:text-slate-400 mt-3 font-mono">
+                                * W-2 contract estimate assumes standard employer payroll taxes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. RECOMMENDATIONS & REFERENCES SECTION -->
+        <section id="recommendations" class="no-print py-16 sm:py-24 border-b border-slate-200 dark:border-slate-800/80 bg-slate-100/60 dark:bg-carddark/30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">04 // Social Proof &amp; Verification</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Recommendations &amp; References</h2>
+                </div>
+
+                <!-- Sub-section A: Endorsements & Recommendations -->
+                <div class="mb-14">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-5">Endorsements &amp; Recommendations</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Testimonial 1 -->
+                        <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <svg class="w-7 h-7 text-cyan-500/40" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">[Sample / Replace with LinkedIn Quote]</span>
+                                </div>
+                                <p data-editable="true" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed italic mb-6">
+                                    "James was instrumental during our most complex AWS client migrations. He untangled stubborn Terraform state drift, fixed Route 53 routing bottlenecks, and built repeatable GitHub Actions pipelines that cut deployment risk dramatically."
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                                <p data-editable="true" class="font-bold text-sm text-slate-900 dark:text-white">Senior Cloud Engineering Peer</p>
+                                <p data-editable="true" class="text-xs text-slate-500 dark:text-slate-400">Netsmart Technologies &bull; Cloud Migration &amp; Terraform</p>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <svg class="w-7 h-7 text-emerald-500/40" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">[Sample / Replace with LinkedIn Quote]</span>
+                                </div>
+                                <p data-editable="true" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed italic mb-6">
+                                    "When high-severity production incidents hit, James is the calmest engineer on the bridge. His methodical root-cause analysis and Army-forged discipline keep teams focused until services are restored and permanently hardened."
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                                <p data-editable="true" class="font-bold text-sm text-slate-900 dark:text-white">Technical Lead / Engineering Manager</p>
+                                <p data-editable="true" class="text-xs text-slate-500 dark:text-slate-400">Enterprise Operations &bull; Incident Resolution</p>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <svg class="w-7 h-7 text-amber-500/40" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">[Sample / Replace with LinkedIn Quote]</span>
+                                </div>
+                                <p data-editable="true" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed italic mb-6">
+                                    "James refuses to accept manual toil. Whether writing Python AWS Lambda orchestrations or PowerShell automation across hybrid Linux and Windows estates, he consistently turns fragile processes into reliable self-healing systems."
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                                <p data-editable="true" class="font-bold text-sm text-slate-900 dark:text-white">Infrastructure Colleague</p>
+                                <p data-editable="true" class="text-xs text-slate-500 dark:text-slate-400">Systems Architecture &amp; Automation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-section B: Professional References -->
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Professional References</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Verified managers and senior engineering peers from prior organizations.</p>
+                        </div>
+                        <button onclick="openRefModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-cyan-600 hover:bg-slate-800 dark:hover:bg-cyan-500 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            Request References
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-5">
+                            <span class="font-mono text-xs text-cyan-600 dark:text-cyan-400 font-semibold">2021 &ndash; Present</span>
+                            <h4 class="font-bold text-slate-900 dark:text-white mt-1">Netsmart Technologies</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cloud &amp; Systems Engineering Leadership / Peers</p>
+                            <p class="text-xs font-mono text-slate-400 dark:text-slate-500 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">Direct contact details available upon request</p>
+                        </div>
+
+                        <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-5">
+                            <span class="font-mono text-xs text-cyan-600 dark:text-cyan-400 font-semibold">2019 &ndash; 2021</span>
+                            <h4 class="font-bold text-slate-900 dark:text-white mt-1">Resolve IT Computers</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Systems Administration &amp; Client Infrastructure</p>
+                            <p class="text-xs font-mono text-slate-400 dark:text-slate-500 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">Direct contact details available upon request</p>
+                        </div>
+
+                        <div class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-5">
+                            <span class="font-mono text-xs text-cyan-600 dark:text-cyan-400 font-semibold">2016 &ndash; 2017</span>
+                            <h4 class="font-bold text-slate-900 dark:text-white mt-1">NetCloudIT</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Enterprise Networking &amp; Cloud Infrastructure</p>
+                            <p class="text-xs font-mono text-slate-400 dark:text-slate-500 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">Direct contact details available upon request</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FULL INTERACTIVE RESUME SECTION (PRINT-READY) -->
+        <section id="resume" class="py-16 sm:py-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header (Hidden on Print) -->
+                <div class="no-print flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">05 // ATS-Ready Curriculum Vitae</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Interactive Resume</h2>
+                    </div>
+                    <button onclick="window.print()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold shadow-sm transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        Print / Save as PDF
+                    </button>
+                </div>
+
+                <!-- Embedded ATS-Inspired Resume Document -->
+                <article id="resume-sheet" class="rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-800 p-6 sm:p-10 lg:p-12 shadow-xl">
+                    <!-- Resume Header -->
+                    <div class="border-b-2 border-slate-200 dark:border-slate-700 pb-6 mb-6">
+                        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">James Ward</h1>
+                        <p class="text-base sm:text-lg font-semibold text-cyan-700 dark:text-cyan-400 print-accent mt-1">
+                            Senior Cloud &amp; Site Reliability Engineer
+                        </p>
+                        <p data-editable="true" class="text-xs sm:text-sm font-mono text-slate-600 dark:text-slate-400 print-muted mt-2">
+                            Ozark, MO &nbsp;|&nbsp; Open to Contract (Ideal), Remote, Hybrid, Onsite &nbsp;|&nbsp; U.S. Army Veteran
+                        </p>
+                    </div>
+
+                    <!-- Professional Summary -->
+                    <div class="mb-8 break-inside-avoid">
+                        <h3 class="font-mono text-xs uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400 print-accent mb-2.5">Professional Summary</h3>
+                        <p data-editable="true" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            Results-driven Senior Cloud &amp; Site Reliability Engineer and U.S. Army Veteran with extensive experience architecting, migrating, and automating enterprise AWS and Microsoft Azure environments. Proven track record of eliminating operational toil through Terraform, GitHub Actions, Python, and PowerShell across hybrid Linux and Windows estates. Combines deep infrastructure troubleshooting with disciplined incident response to deliver highly available, secure, and cost-effective cloud platforms.
+                        </p>
+                    </div>
+
+                    <!-- Experience Timeline -->
+                    <div class="mb-8">
+                        <h3 class="font-mono text-xs uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400 print-accent mb-4">Professional Experience</h3>
+
+                        <div class="space-y-7">
+                            <!-- Netsmart Technologies -->
+                            <div class="break-inside-avoid">
+                                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                                    <div>
+                                        <h4 class="font-bold text-base text-slate-900 dark:text-white">Senior Systems Engineer / Cloud Engineer</h4>
+                                        <p class="text-sm font-medium text-slate-600 dark:text-slate-400 print-muted">Netsmart Technologies</p>
+                                    </div>
+                                    <span class="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400 print-muted">2021 &ndash; Present</span>
+                                </div>
+                                <ul data-editable="true" class="list-disc list-outside ml-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                    <li>Architected and maintained enterprise AWS and Azure environments, managing end-to-end Terraform deployments and maintenance via GitHub Actions.</li>
+                                    <li>Led complex AWS cloud migrations (including Metrocare, Computrition, and BD clients), resolving Route 53 DNS issues, Terraform state drift, Zabbix/SSM gaps, and CareConnect Network Load Balancer bottlenecks.</li>
+                                    <li>Engineered a Python-based AWS Lambda and EventBridge automation pipeline to cascade-reboot Orchard servers following SQL database restarts while strictly honoring third-Sunday maintenance blackout windows.</li>
+                                    <li>Automated operational toil and routine workflows using Python and Windows PowerShell across hybrid Linux (RHEL/Ubuntu/CentOS) and Windows Domain environments.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Resolve IT Computers -->
+                            <div class="break-inside-avoid">
+                                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                                    <div>
+                                        <h4 class="font-bold text-base text-slate-900 dark:text-white">System Administrator</h4>
+                                        <p class="text-sm font-medium text-slate-600 dark:text-slate-400 print-muted">Resolve IT Computers</p>
+                                    </div>
+                                    <span class="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400 print-muted">2019 &ndash; 2021</span>
+                                </div>
+                                <ul data-editable="true" class="list-disc list-outside ml-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                    <li>Administered Windows Server, Active Directory, Hyper-V virtualization, and enterprise network infrastructure for client environments.</li>
+                                </ul>
+                            </div>
+
+                            <!-- NetCloudIT -->
+                            <div class="break-inside-avoid">
+                                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                                    <div>
+                                        <h4 class="font-bold text-base text-slate-900 dark:text-white">Network Engineer</h4>
+                                        <p class="text-sm font-medium text-slate-600 dark:text-slate-400 print-muted">NetCloudIT</p>
+                                    </div>
+                                    <span class="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400 print-muted">2016 &ndash; 2017</span>
+                                </div>
+                                <ul data-editable="true" class="list-disc list-outside ml-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                    <li>Designed, configured, and supported enterprise networking, routing, and cloud-connected infrastructure.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Earlier Technical & Operations Experience -->
+                            <div class="break-inside-avoid">
+                                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                                    <div>
+                                        <h4 class="font-bold text-base text-slate-900 dark:text-white">Earlier Technical &amp; Operations Experience</h4>
+                                        <p class="text-sm font-medium text-slate-600 dark:text-slate-400 print-muted">Am Metal Forming, Digital Monitoring Products (DMP), Hewlett Packard Enterprise (HPE)</p>
+                                    </div>
+                                </div>
+                                <ul data-editable="true" class="list-disc list-outside ml-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                    <li>Delivered enterprise technical support, hardware/software diagnostics, and mission-critical systems operations.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Military Service & Education -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-slate-200 dark:border-slate-800 break-inside-avoid">
+                        <div>
+                            <h3 class="font-mono text-xs uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400 print-accent mb-2">Military Service</h3>
+                            <p class="font-bold text-sm text-slate-900 dark:text-white">U.S. Army Veteran</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 print-muted mt-0.5">
+                                Basic Training, Fort Knox &bull; Awarded two Good Conduct Medals across two reenlistments.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="font-mono text-xs uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400 print-accent mb-2">Education &amp; Certifications</h3>
+                            <p class="font-bold text-sm text-slate-900 dark:text-white">Associate Degree in Computer Science</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 print-muted mt-0.5">Everest University</p>
+                            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 print-muted mt-1.5">
+                                AWS Certified Cloud Practitioner (Active) &bull; AWS DevOps Engineer &ndash; Pro (Prev. Held)
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. CONTACT / RECRUITER ACTION FOOTER -->
+    <footer class="no-print border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-carddark py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900 dark:text-white">Ready to discuss your next Cloud or SRE initiative?</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                        Based in Ozark, MO &bull; Available for Contract (W-2 / 1099 / C2C), Remote, Hybrid, or Onsite.
+                    </p>
+                </div>
+
+                <!-- Recruiter Quick-Copy Action -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="copyRecruiterSummary()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-sm transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                        Copy Recruiter Summary
+                    </button>
+                    <button onclick="toggleEditMode()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-cyan-500 text-sm font-medium transition">
+                        Edit Mode
+                    </button>
+                </div>
+            </div>
+
+            <!-- Editable Contact Links & Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600 dark:text-slate-400">
+                <div class="flex flex-wrap items-center gap-5 font-mono text-xs">
+                    <a href="mailto:james.ward@example.com" data-editable="true" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition">james.ward@example.com</a>
+                    <span class="text-slate-300 dark:text-slate-700">/</span>
+                    <a href="https://linkedin.com/in/jamesward" target="_blank" rel="noopener noreferrer" data-editable="true" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition">linkedin.com/in/jamesward</a>
+                    <span class="text-slate-300 dark:text-slate-700">/</span>
+                    <a href="https://github.com/jamesward" target="_blank" rel="noopener noreferrer" data-editable="true" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition">github.com/jamesward</a>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-500">
+                    &copy; <span id="year">2026</span> James Ward. Built for speed &amp; clarity.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Request References Modal -->
+    <div id="ref-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-2xl bg-white dark:bg-carddark border border-slate-200 dark:border-slate-700 p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Request Professional References</h3>
+                <button onclick="closeRefModal()" aria-label="Close Modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                To respect the privacy of my colleagues at Netsmart Technologies, Resolve IT Computers, and NetCloudIT, direct phone and email contacts are shared upon request.
+            </p>
+            <form id="ref-form" onsubmit="handleRefSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1">Your Name / Organization</label>
+                    <input type="text" required placeholder="Jane Doe — Acme Recruiting" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-cardelevated border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1">Work Email</label>
+                    <input type="email" required placeholder="jane@company.com" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-cardelevated border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                </div>
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeRefModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold transition">Send Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (Replaces alert()) -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl border border-slate-700 dark:border-slate-200 text-sm font-medium">
+            <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span id="toast-message">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 1. Light / Dark Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('jw-theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('jw-theme', 'dark');
+            }
+        }
+
+        // Restore saved theme preference (default: dark)
+        (function initTheme() {
+            try {
+                const saved = localStorage.getItem('jw-theme');
+                if (saved === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {
+                // Fallback to dark mode if storage is unavailable
+            }
+        })();
+
+        // 2. Mobile Menu Controls
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // 3. Interactive Tech Stack Filtering
+        function filterStack(category) {
+            const cards = document.querySelectorAll('.stack-card');
+            const tabs = document.querySelectorAll('.stack-tab');
+
+            tabs.forEach(tab => {
+                if (tab.dataset.filter === category) {
+                    tab.classList.remove('bg-slate-100', 'dark:bg-cardelevated', 'text-slate-700', 'dark:text-slate-300');
+                    tab.classList.add('bg-cyan-600', 'text-white', 'shadow-sm');
+                } else {
+                    tab.classList.remove('bg-cyan-600', 'text-white', 'shadow-sm');
+                    tab.classList.add('bg-slate-100', 'dark:bg-cardelevated', 'text-slate-700', 'dark:text-slate-300');
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 4. Quick Rate Calculator
+        let calcMode = 'w2';
+        function setCalcMode(mode) {
+            calcMode = mode;
+            const w2Btn = document.getElementById('calc-mode-w2');
+            const c2cBtn = document.getElementById('calc-mode-c2c');
+            const slider = document.getElementById('rate-slider');
+            const note = document.getElementById('calc-note');
+
+            if (mode === 'w2') {
+                w2Btn.classList.add('bg-cyan-600', 'text-white', 'font-semibold');
+                w2Btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+                c2cBtn.classList.remove('bg-cyan-600', 'text-white', 'font-semibold');
+                c2cBtn.classList.add('text-slate-600', 'dark:text-slate-300');
+                slider.value = 70;
+                note.textContent = '* W-2 contract estimate assumes standard employer payroll taxes.';
+            } else {
+                c2cBtn.classList.add('bg-cyan-600', 'text-white', 'font-semibold');
+                c2cBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+                w2Btn.classList.remove('bg-cyan-600', 'text-white', 'font-semibold');
+                w2Btn.classList.add('text-slate-600', 'dark:text-slate-300');
+                slider.value = 85;
+                note.textContent = '* 1099 / C2C estimate reflects independent contractor / corp-to-corp billing.';
+            }
+            updateRateCalculator();
+        }
+
+        function updateRateCalculator() {
+            const hourly = parseInt(document.getElementById('rate-slider').value, 10);
+            const annual = hourly * 2000;
+            const monthly = hourly * 160;
+
+            document.getElementById('calc-hourly-display').textContent = `$${hourly} / hr`;
+            document.getElementById('calc-annual-display').textContent = `$${annual.toLocaleString()}`;
+            document.getElementById('calc-monthly-display').textContent = `$${monthly.toLocaleString()}`;
+        }
+
+        // 5. Live Edit Mode Toggle
+        let editMode = false;
+        function toggleEditMode() {
+            editMode = !editMode;
+            const banner = document.getElementById('edit-banner');
+            const editables = document.querySelectorAll('[data-editable="true"]');
+
+            if (editMode) {
+                document.body.classList.add('edit-mode-active');
+                banner.classList.remove('hidden');
+                editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+                showToast('Edit Mode enabled — click highlighted text to customize.');
+            } else {
+                document.body.classList.remove('edit-mode-active');
+                banner.classList.add('hidden');
+                editables.forEach(el => el.removeAttribute('contenteditable'));
+                showToast('Edit Mode closed — changes preserved for this session.');
+            }
+        }
+
+        // 6. Request References Modal
+        function openRefModal() {
+            const modal = document.getElementById('ref-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeRefModal() {
+            const modal = document.getElementById('ref-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function handleRefSubmit(event) {
+            event.preventDefault();
+            closeRefModal();
+            document.getElementById('ref-form').reset();
+            showToast('Reference request recorded! James will respond promptly.');
+        }
+
+        // 7. Copy Recruiter Summary (using document.execCommand for iFrame compatibility)
+        function copyRecruiterSummary() {
+            const summaryText = [
+                'CANDIDATE SUMMARY — JAMES WARD',
+                'Role: Senior Cloud & Site Reliability Engineer (U.S. Army Veteran)',
+                'Location: Ozark, MO',
+                'Work Preferences: Contract / Consulting Ideal (W-2 / 1099 / C2C) | 100% Remote Ready | Hybrid | Onsite',
+                'Target Compensation: $115k–$145k/yr (W-2 FTE) | $65–$85+/hr (Contract)',
+                'Core Stack: AWS (EC2, Lambda, EventBridge, Route 53, SSM, NLB, IAM), Azure, Terraform, GitHub Actions, Python, PowerShell, Docker, Kubernetes, Linux (RHEL/Ubuntu/CentOS), Windows Server/AD, Zabbix.',
+                'Certifications: AWS Certified Cloud Practitioner (Active), AWS Certified DevOps Engineer – Professional (Previously Held).'
+            ].join('\n');
+
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = summaryText;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('Recruiter summary copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy automatically. Please select text manually.');
+            }
+        }
+
+        // 8. Toast Notification Helper
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
