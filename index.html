@@ -48,20 +48,6 @@
             background: rgba(100, 116, 139, 0.55);
         }
 
-        /* Edit Mode Visual Indicators */
-        body.edit-mode-active [data-editable="true"] {
-            outline: 1.5px dashed #06b6d4;
-            outline-offset: 3px;
-            border-radius: 6px;
-            cursor: text;
-            transition: background-color 0.2s ease;
-        }
-        body.edit-mode-active [data-editable="true"]:hover,
-        body.edit-mode-active [data-editable="true"]:focus {
-            background-color: rgba(6, 182, 212, 0.1);
-            outline-style: solid;
-        }
-
         /* Print Stylesheet: Crisp white-background ATS resume only */
         @media print {
             @page {
